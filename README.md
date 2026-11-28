@@ -1,11 +1,13 @@
 # <img src="./docs/logo256.jpg" width="40" height="40" alt="skyRoute66 logo" style="vertical-align:middle"> SR66UILabel
 
+#### An enhanced UILabel class for UIKit that automatically scales font size based on the label's width, height, shorter edge, or longer edge, adapting text size to dynamic layout changes and different screen sizes.
+
 ![Swift](https://img.shields.io/static/v1?label=Swift&message=6.0%20or%20above&color=%23FF4400&style=plastic)
 ![iOS](https://img.shields.io/static/v1?label=iOS&message=13.0%20or%20above&color=yellow&style=plastic)
 ![License](https://img.shields.io/static/v1?label=license&message=MIT&color=green&style=plastic)
 ![Category](https://img.shields.io/static/v1?label=category&message=User%20Interface&color=blue&style=plastic)
 
-## skyRoute66 Enhanced UILabel
+---
 
 <img src="./docs/SR66UILabel.png" alt="SR66UILabel screenshot">
 
@@ -55,7 +57,7 @@ In Xcode, select:
 
 Enter the Git repository URL:
 
-```
+```url
 https://github.com/harrisonkong/SR66UILabel
 ```
 
@@ -81,49 +83,49 @@ import SR66UILabel
 
 3. Set the custom class and module to:
 
-```text
-Class:  SR66UILabel
-Module: SR66UILabel
-```
+	```text
+	Class:  SR66UILabel
+	Module: SR66UILabel
+	```
 
-<img src="./docs/Identity-Inspector.png" alt="Identity Inspector screenshot">
+	<img src="./docs/Identity-Inspector.png" alt="Identity Inspector screenshot">
 
 4. Open the **Attributes Inspector**. `SR66UILabel` provides three configurable properties.
 
-<img src="./docs/Attribute-Inspector.png" alt="Attributes Inspector screenshot">
+	<img src="./docs/Attribute-Inspector.png" alt="Attributes Inspector screenshot">
 
-#### Auto Size Font
+	#### Auto Size Font
+	
+	Enables or disables automatic font scaling.
+	
+	#### Auto Size Font Basis
+	
+	Determines which dimension of the label is used to calculate the font size:
+	
+	- 1 = width
+	- 2 = height
+	- 3 = shorter edge
+	- 4 = longer edge
+	
+		Negative values are treated as `1`.
+	
+		A value of `0` defaults to `3` (shorter edge).
+	
+		Values above `4` are treated as `4`.
 
-Enables or disables automatic font scaling.
-
-#### Auto Size Font Basis
-
-Determines which dimension of the label is used to calculate the font size:
-
-- 1 = width
-- 2 = height
-- 3 = shorter edge
-- 4 = longer edge
-
-	Negative values are treated as `1`.
-
-	A value of `0` defaults to `3` (shorter edge).
-
-	Values above `4` are treated as `4`.
-
-#### Auto Size Font Factor
-
-The selected dimension is divided by this value to determine the font size.
-
-For example, if the calculation basis is `height` and the factor is `2.0`:
-
-```text
-font size = label height / 2.0
-```
-
-Experiment with the factor to achieve the desired appearance.
-
-The label recalculates its font size whenever its layout changes, so its runtime appearance may differ from its appearance in Interface Builder if its dimensions change during layout.
+	#### Auto Size Font Factor
+	
+	The selected dimension is divided by this value to determine the font size.
+	
+	For example, if the calculation basis is `height` and the factor is `2.0`:
+	
+	```text
+	font size = label height / 2.0
+	```
+	
+	Experiment with the factor to achieve the desired appearance.
+	
+	The label recalculates its font size whenever its layout changes, so its runtime appearance may differ from its appearance in Interface Builder if its dimensions change during layout.
 
 ### Programmatically
 
